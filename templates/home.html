@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- Carousel -->
+<div id="mainCarousel" class="carousel slide mb-5 shadow rounded" data-bs-ride="carousel">
+
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+
+        <div class="carousel-item active">
+            <img src="{% static 'images/banner1.jpg' %}"
+                 class="d-block w-100"
+                 style="height:450px;object-fit:cover;">
+
+            <div class="carousel-caption d-none d-md-block">
+                <h2>Big Summer Sale</h2>
+                <p>Up to 50% OFF on Electronics</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'images/banner2.jpg' %}"
+                 class="d-block w-100"
+                 style="height:450px;object-fit:cover;">
+
+            <div class="carousel-caption d-none d-md-block">
+                <h2>Latest Fashion Collection</h2>
+                <p>Trending Styles at Amazing Prices</p>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="{% static 'images/banner3.jpg' %}"
+                 class="d-block w-100"
+                 style="height:450px;object-fit:cover;">
+
+            <div class="carousel-caption d-none d-md-block">
+                <h2>Books & Learning</h2>
+                <p>Upgrade Your Skills Today</p>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#mainCarousel"
+            data-bs-slide="prev">
+
+        <span class="carousel-control-prev-icon"></span>
+
+    </button>
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#mainCarousel"
+            data-bs-slide="next">
+
+        <span class="carousel-control-next-icon"></span>
+
+    </button>
+
+</div>
+
+<div class="row">
+
+    <!-- Categories -->
+    <div class="col-md-3">
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Categories</h5>
+            </div>
+
+            <div class="list-group list-group-flush">
+
+                <a href="{% url 'home' %}"
+                   class="list-group-item list-group-item-action">
+
+                    All Products
+
+                </a>
+
+                {% for category in categories %}
+
+                <a href="?category={{ category.slug }}"
+                   class="list-group-item list-group-item-action">
+
+                    {{ category.name }}
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Products -->
+    <div class="col-md-9">
+
+        <!-- Search -->
+
+        <form method="GET" class="mb-4">
+
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search Products..."
+                    value="{{ search|default:'' }}">
+
+                <button class="btn btn-primary">
+                    🔍 Search
+                </button>
+
+            </div>
+
+        </form>
+
+        <h2 class="text-center fw-bold mb-4" id="products">
+
+            ⭐ Featured Products
+
+        </h2>
+
+        <div class="row">
+
+            {% for product in products %}
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="card h-100 border-0 shadow-sm">
+
+                    <img src="{{ product.image.url }}"
+                         class="card-img-top"
+                         style="height:250px;object-fit:cover;">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold">
+
+                            {{ product.name }}
+
+                        </h5>
+
+                        <span class="badge bg-secondary">
+
+                            {{ product.category.name }}
+
+                        </span>
+
+                        {% if product.stock > 0 %}
+
+                        <span class="badge bg-success">
+
+                            In Stock
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger">
+
+                            Out of Stock
+
+                        </span>
+
+                        {% endif %}
+
+                        <h4 class="text-success mt-3">
+
+                            ₹{{ product.price }}
+
+                        </h4>
+
+                        <p class="text-muted">
+
+                            {{ product.description|truncatewords:15 }}
+
+                        </p>
+
+                    </div>
+
+                    <div class="card-footer bg-white border-0">
+
+                        <a href="{% url 'product_detail' product.slug %}"
+                           class="btn btn-dark w-100">
+
+                            View Details
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="alert alert-warning">
+
+                No products found.
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Success{% endblock %}
+
+{% block content %}
+
+<div class="text-center mt-5">
+
+    <h1 class="text-success">
+        🎉 Order Placed Successfully!
+    </h1>
+
+    <p class="lead">
+        Thank you for shopping with CodeAlpha Store.
+    </p>
+
+    <a href="{% url 'home' %}" class="btn btn-primary">
+        Continue Shopping
+    </a>
+
+    <a href="{% url 'my_orders' %}" class="btn btn-success">
+        My Orders
+    </a>
+
+</div>
+
+{% endblock %}
